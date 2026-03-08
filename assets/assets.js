@@ -36,107 +36,187 @@ import right_arrow from './right-arrow.png';
 import send_icon from './send-icon.png';
 import right_arrow_bold from './right-arrow-bold.png';
 import right_arrow_bold_dark from './right-arrow-bold-dark.png';
+import laravel from './laravel.svg';
+import PostgreSQL_wordmark_light from './PostgreSQL_wordmark_dark.svg';
+import Prisma_dark from './Prisma_dark.svg';
+import postgresql_svgrepo_com from './postgresql-svgrepo-com.svg';
+import signintell from './signintell.jpg';  
 
 export const assets = {
-    user_image,
-    code_icon,
-    code_icon_dark,
-    edu_icon,
-    edu_icon_dark,
-    project_icon,
-    project_icon_dark,
-    vscode,
-    firebase,
-    figma,
-    git,
-    mongodb,
-    right_arrow_white,
-    logo,
-    logonew,
-    logo_dark,
-    mail_icon,
-    mail_icon_dark,
-    profile_img,
-    download_icon,
-    hand_icon,
-    header_bg_color,
-    moon_icon,
-    sun_icon,
-    arrow_icon,
-    arrow_icon_dark,
-    menu_black,
-    menu_white,
-    close_black,
-    close_white,
-    web_icon,
-    mobile_icon,
-    ui_icon,
-    graphics_icon,
-    right_arrow,
-    send_icon,
-    right_arrow_bold,
-    right_arrow_bold_dark
+  user_image,
+  code_icon,
+  code_icon_dark,
+  edu_icon,
+  edu_icon_dark,
+  project_icon,
+  project_icon_dark,
+  vscode,
+  firebase,
+  figma,
+  git,
+  mongodb,
+  right_arrow_white,
+  logo,
+  logonew,
+  logo_dark,
+  mail_icon,
+  mail_icon_dark,
+  profile_img,
+  download_icon,
+  hand_icon,
+  header_bg_color,
+  moon_icon,
+  sun_icon,
+  arrow_icon,
+  arrow_icon_dark,
+  menu_black,
+  menu_white,
+  close_black,
+  close_white,
+  web_icon,
+  mobile_icon,
+  ui_icon,
+  graphics_icon,
+  right_arrow,
+  send_icon,
+  right_arrow_bold,
+  right_arrow_bold_dark,
+  laravel,
+  PostgreSQL_wordmark_light,
+  postgresql_svgrepo_com,
+  Prisma_dark,
+  signintell, // Added this back so you can use it as assets.signintell
 };
 
 export const workData = [
-    {
-        title: 'Lukenya Resort',
-        description: 'Web Design | Html5, Css, Javascript',
-        bgImage: '/work-12.png',
-        url: 'https://lukenyaresort.com/',
-    },
-    {
-        title: 'Egg production and sales App',
-        description: 'Web App | Laravel Php, Mysql',
-        bgImage: '/work-13.png',
-        url:'https://kuku.freekenyasignatures.com/',
-    },
-    {
-        title: 'Free Kenya',
-        description: 'Web Design | WordpressWebsite',
-        bgImage: '/work-14.png',
-        url:'https://freekenya.co.ke',
-    },
-    {
-        title: 'Tazama | Netflix Clone Web App',
-        description: 'React Js, Tmdb Api',
-        bgImage: '/work-15.png',
-        url:'https://watch-frlz.onrender.com/',
-    },
-    {
-        title: 'Athlete Upgrade',
-        description: 'Wordpress Website',
-        bgImage: '/work-16.png',
-        url:'https://athleteupgrade.co.ke/',
-    },
-    {
-        title: 'Signature Collection Form',
-        description: 'Laravel Php | Mysql',
-        bgImage: '/work-17.png',
-        url:'https://freekenyasignatures.com/signature-pad1',
-    },
-    {
-        title: 'FIP Capital',
-        description: 'Html5 | Css | Javascript',
-        bgImage: '/work-18.png',
-        url:'https://www.fipcapital.net/',
-    },
+{
+  id: "ecommerce-dashboard",
+  title: "Signature Intelligence",
+  description: "Real-time MariaDB Sync | Next.js 16 | Prisma ORM",
+  bgImage: "/signintell.jpg",
+   
+  tags: ["Next.js 16", "Prisma", "MariaDB", "Redux Toolkit", "Server Actions"],
+  fullDescription: 
+    "A sophisticated data visualization dashboard that bridges the gap between a Laravel-based signature capture system and a Next.js analytics engine. By sharing a central MariaDB database, the app achieves zero-latency data reflection. It features robust error handling for remote database connections and automatic cache revalidation to ensure data integrity across the ecosystem.",
+  codeSnippet: `// Production Data Fetching Logic
+export async function getLiveSignatures() {
+  try {
+    const signatures = await prisma.signature.findMany({
+      orderBy: { createdAt: 'desc' }
+    });
 
-]
+    return signatures.map(sig => ({
+      id: Number(sig.id),
+      name: sig.name || "Unknown",
+      email: sig.email || "",
+      mobile: sig.mobile || "",
+      signature: sig.signature || "", 
+      createdAt: sig.createdAt ? sig.createdAt.toISOString() : new Date().toISOString()
+    }));
+  } catch (error) {
+    console.error("PRISMA DEBUG:", error.code);
+    throw new Error("Could not connect to the remote database.");
+  }
+}`,
+  challenges: "Mapping legacy database fields from a Laravel schema into type-safe TypeScript interfaces while maintaining real-time updates.",
+  solution: "Leveraged Prisma's powerful mapping capabilities combined with Next.js 'revalidatePath' to instantly update the UI when records are modified or deleted in the shared MariaDB instance.",
+  url: "https://signatureintelligence-zo1j.vercel.app/",
+},
+ {
+  id: "brenda-coaching",
+  title: "Brenda Keya Coaching",
+  description: "High-End Coaching Platform | Next.js 15 | PostgreSQL",
+  bgImage: "/brendaportfolio.jpg",
+  tags: ["Next.js 15", "Prisma", "PostgreSQL", "Nodemailer", "Framer Motion"],
+  fullDescription: 
+    "A premium coaching platform built for luxury branding and lead generation. The site features a dual-theme 'Book Me' system that dynamically adapts its aesthetic based on the user's current program path. Integrated with a custom-built Admin Dashboard, it allows the client to manage bookings and inquiries stored in a PostgreSQL database in real-time.",
+  codeSnippet: `// Dynamic Theme-Aware Booking Logic
+ const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSending(true);
+    const tid = toast.loading("Sending Message...");
+
+    try {
+      const res = await fetch("/api/bookme", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      if (res.ok) {
+        toast.success("Message Sent Successfully ✨", { id: tid, icon: isGold ? '🏺' : '🌸' });
+        setTimeout(() => {
+          onClose();
+          setIsSending(false);
+        }, 2000);
+      } else {
+        throw new Error("Failed");
+      }
+    } catch (error) {
+      console.error("Booking Error Detail:", error); // Now the variable is "used"!
+      setIsSending(false);
+      toast.error("Signal lost. Try again?", { id: tid });
+    }
+};`,
+  challenges: "Creating a high-performance booking system that provides immediate visual feedback (Confetti/Toasts) while ensuring data is safely persisted and emailed to the client.",
+  solution: "Developed a robust API layer using Next.js Route Handlers and Prisma to handle concurrent database writes and SMTP mail delivery via Nodemailer, paired with an Admin Dashboard for centralized lead tracking.",
+  url: "https://brendakeyacoaching.com/",
+},
+ {
+  id: "kitengela-connect",
+  title: "Kitengela Connect",
+  description: "Automated M-Pesa Payments | Next.js 15 | Prisma",
+  bgImage: "/kitengela-bg.jpg", // Ensure this is in your public folder
+  tags: ["Next.js 15", "M-Pesa API", "Prisma", "SQLite/PostgreSQL", "Tailwind CSS"],
+  fullDescription: 
+    "A localized digital service platform for the Kitengela region, featuring a fully automated payment gateway. The system integrates the Safaricom M-Pesa Daraja API to trigger STK pushes and process real-time transaction callbacks, allowing for seamless purchase of service packages.",
+  codeSnippet: `// M-Pesa STK Push Integration Logic
+export async function POST(req: Request) {
+  const { amount, phone, accountRef } = await req.json();
+  
+  // 1. Generate M-Pesa Password & Auth Token
+  // 2. Trigger STK Push to User Device
+  // 3. Handle asynchronous callback to update transaction status
+  
+  const response = await fetch(MPESA_STK_PUSH_URL, {
+    method: 'POST',
+    headers: { Authorization: \`Bearer \${token}\` },
+    body: JSON.stringify({
+      BusinessShortCode: "174379",
+      Amount: amount,
+      PhoneNumber: phone,
+      CallBackURL: "https://your-domain.com/api/mpesa/callback",
+      AccountReference: accountRef,
+    })
+  });
+}`,
+  challenges: "Managing asynchronous payment callbacks and ensuring database consistency when a user pays but the network signal is delayed.",
+  solution: "Implemented a dedicated callback route that verifies M-Pesa ResultCodes and uses Prisma to update transaction records instantly, coupled with a status-check polling mechanism for the frontend UI.",
+  url: "https://kitengela-connect-6n1i40uxn-mashadesignworlds-projects.vercel.app/packages",
+},
+  
+];
 
 export const serviceData = [
-    { icon: assets.web_icon, title: 'Web design', description: 'Stunning websites that wow your audience and boost your brand—fast, fresh, and flawless.' },
-    { icon: assets.mobile_icon, title: 'Web App Full Stack', description: 'Powerful web apps from front to back—built to perform, grow, and win you customers.' },
-    { icon: assets.ui_icon, title: 'UI/UX design', description: 'Smooth, irresistible designs that keep users hooked and coming back for more.' },
-    { icon: assets.graphics_icon, title: 'Graphics design', description: 'Bold visuals that pop, sell, and tell your story—no one scrolls past these.' },
-]
+  { icon: assets.web_icon, title: "Web design", description: "Stunning websites that wow your audience and boost your brand—fast, fresh, and flawless." },
+  { icon: assets.mobile_icon, title: "Web App Full Stack", description: "Powerful web apps from front to back—built to perform, grow, and win you customers." },
+  { icon: assets.ui_icon, title: "UI/UX design", description: "Smooth, irresistible designs that keep users hooked and coming back for more." },
+  { icon: assets.graphics_icon, title: "Graphics design", description: "Bold visuals that pop, sell, and tell your story—no one scrolls past these." },
+];
 
 export const infoList = [
-    { icon: assets.code_icon, iconDark: assets.code_icon_dark, title: 'Languages', description: 'HTML, CSS, JavaScript React Js, Next Js,Laravel PHP,Mysql, MongoDb' },
-    { icon: assets.edu_icon, iconDark: assets.edu_icon_dark, title: 'Education', description: 'BBIT-Bachelor of Business IT' },
-    { icon: assets.project_icon, iconDark: assets.project_icon_dark, title: 'Projects', description: 'Built over 10 projects' }
+  { icon: assets.code_icon, iconDark: assets.code_icon_dark, title: "Languages", description: "HTML, CSS, JavaScript React Js, Next Js,Laravel PHP,Mysql, MongoDb" },
+  { icon: assets.edu_icon, iconDark: assets.edu_icon_dark, title: "Education", description: "BBIT-Bachelor of Business IT" },
+  { icon: assets.project_icon, iconDark: assets.project_icon_dark, title: "Projects", description: "Built over 10 projects" },
 ];
 
 export const toolsData = [
-    assets.vscode, assets.firebase, assets.mongodb, assets.figma, assets.git
+  assets.vscode,
+  assets.firebase,
+  assets.mongodb,
+  assets.figma,
+  assets.git,
+  assets.Prisma_dark,
+  assets.laravel,
+  assets.postgresql_svgrepo_com,
 ];

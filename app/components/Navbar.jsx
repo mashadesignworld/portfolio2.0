@@ -1,82 +1,65 @@
-import { assets } from '@/assets/assets'
-import Image from 'next/image'
-import React, { useEffect, useRef, useState } from 'react'
+"use client";
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { usePathname } from "next/navigation";
+import Link from "next/link"; // Always use Link for Next.js navigation
 
-const Navbar = ({ isDarkMode, setIsDarkMode }) => {
-  const [isScroll, setIsScroll] = useState(false)
+export default function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const pathname = usePathname(); 
 
-  const sideMenuRef =useRef()
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-  const openMenu = ()=> {
-    sideMenuRef.current.style.transform = 'translateX(-16rem)'
-  }
+  // Updated hrefs to include the forward slash
+  const navLinks = [
+    { name: "Work", href: "/#work" },
+    { name: "Stack", href: "/#about" }, // Matching your old 'about' id
+  ];
 
-  const closeMenu = ()=> {
-    sideMenuRef.current.style.transform = 'translateX(16rem)'
-  }
-  useEffect(()=>{
-      window.addEventListener('scroll',()=>{
-          if(scrollY > 50) {
-              setIsScroll(true)
-          } else {
-              setIsScroll(false)
-          }
-      })
-  }, [])
-  console.log("Assets.logo:", assets.logo);
-console.log("Assets.logonew:", assets.logonew);
   return (
-    
-    <>
-    <div className='fixed top-0 right-0 w-11/12 -z-10 translate-y-[-80%] dark:hidden'>
-      <Image src={assets.header_bg_color} alt='header bg' className='w-full'/>
-    </div>
-    <nav className={`w-full fixed px-5 lg:px-8 xl:px-[8%] py-4 flex items-center justify-between z-50 ${isScroll ? 
-      "bg-orange bg-opacity-50  backdrop-blur-lg shadow-sm dark:darkTheme dark:shadow-white/20" : "" } `}>
-<a href="#top">
-  <Image 
-    src={isDarkMode ? assets.logonew : assets.logo} 
-    className="max-w-[13rem] h-auto cursor-pointer mr-14" 
-    alt="logo" 
-    onError={(e) => console.error("Image Load Error:", e)}
-  />
-</a>
-
-
-        <ul className={`hidden md:flex items-center gap-6 lg:gap-8 rounded-full px-12 py-3 ${isScroll ? "" : "bg-white shadow-sm bg-opacity-50"}`}>
-            <li><a className='font-Ovo' href="#top">Home</a></li>
-            <li><a className='font-Ovo' href="#about">About</a></li>
-            <li><a className='font-Ovo' href="#services">Services</a></li>
-            <li><a className='font-Ovo' href="#work">My Work</a></li>
-            <li><a className='font-Ovo' href="#contact">Contact Me</a></li>
-        </ul>
-        <div className='flex items-center gap-4'>
-            <button onClick={()=> setIsDarkMode(prev => !prev)}>
-              <Image src={isDarkMode ? assets.sun_icon : assets.moon_icon} alt='' className='w-6'/>
-            </button>
-            <a href="#contact" className='hidden lg:flex items-center gap-3 px-10
-            py-2.5 border border-gray-500 rounded-full ml-4 font-Ovo'>Contact
-             <Image src={isDarkMode ? assets.arrow_icon_dark : assets.arrow_icon} className='w-3'  alt='icon'/></a>
-             <button  className='block md:hidden ml-3' onClick={openMenu}>
-              <Image src={isDarkMode ? assets.menu_white : assets.menu_black} alt='' className='w-6'/>
-            </button>
+    <nav className="fixed top-0 inset-x-0 z-[100] flex justify-center p-6 pointer-events-none">
+      <motion.div
+        initial={{ y: -100 }}
+        animate={{ 
+            y: 0,
+            width: isScrolled ? "500px" : "100%", // Slightly wider to fit links
+            borderRadius: isScrolled ? "999px" : "0px"
+        }}
+        className={`
+          flex items-center justify-between px-8 h-14 pointer-events-auto
+          transition-all duration-500
+          ${isScrolled 
+            ? "bg-[#030712]/80 backdrop-blur-xl border border-white/10 shadow-2xl" 
+            : "bg-transparent border-transparent"}
+        `}
+      >
+        <Link href="/" className="font-bold text-white tracking-tighter">
+          MASHA DESIGNS<span className="text-blue-500">.</span>
+        </Link>
+        
+        <div className="hidden md:flex gap-8 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
+          {navLinks.map((link) => (
+            <Link 
+              key={link.name} 
+              href={link.href} 
+              className="hover:text-white transition-colors"
+            >
+              {link.name}
+            </Link>
+          ))}
         </div>
-        {/*-------Mobile Menu -------- */}
-          <ul ref={sideMenuRef} className='flex md:hidden flex-col gap-4
-          py-20 px-10 fixed -right-64 top-0 bottom-0 w-44 z-50 h-screen bg-amber-600 text-white transition duration-500'>
-            <div className='absolute right-6 top-6' onClick={closeMenu} >
-              <Image src={assets.close_black} alt='' className='w-5 cursor-pointer'/>
-            </div>
-          <li><a className='font-Ovo'  onClick={closeMenu}  href="#top">Home</a></li>
-            <li><a className='font-Ovo' onClick={closeMenu}  href="#about">About</a></li>
-            <li><a className='font-Ovo' onClick={closeMenu} href="#services">Services</a></li>
-            <li><a className='font-Ovo' onClick={closeMenu} href="#work">My Work</a></li>
-            <li><a className='font-Ovo' onClick={closeMenu} href="#contact">Contact Me</a></li>
-          </ul>
-    </nav>
-    
-    </>
-  )
-}
 
-export default Navbar
+        <Link 
+          href="/#contact"
+          className="bg-white text-black text-[10px] font-bold px-5 py-2 rounded-full uppercase tracking-widest hover:bg-blue-500 hover:text-white transition-all transform hover:scale-105"
+        >
+          Contact
+        </Link>
+      </motion.div>
+    </nav>
+  );
+}
