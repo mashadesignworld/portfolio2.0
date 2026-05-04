@@ -41,6 +41,9 @@ import PostgreSQL_wordmark_light from './PostgreSQL_wordmark_dark.svg';
 import Prisma_dark from './Prisma_dark.svg';
 import postgresql_svgrepo_com from './postgresql-svgrepo-com.svg';
 import signintell from './signintell.jpg';  
+import nextjs from './nextjs.png';
+import tailwind from './tailwind.png';
+import typescript from './typescript.png';
 
 export const assets = {
   user_image,
@@ -50,9 +53,9 @@ export const assets = {
   edu_icon_dark,
   project_icon,
   project_icon_dark,
-  vscode,
-  firebase,
-  figma,
+  nextjs,
+  typescript,
+  tailwind,
   git,
   mongodb,
   right_arrow_white,
@@ -194,6 +197,44 @@ export async function POST(req: Request) {
   solution: "Implemented a dedicated callback route that verifies M-Pesa ResultCodes and uses Prisma to update transaction records instantly, coupled with a status-check polling mechanism for the frontend UI.",
   url: "https://kitengela-connect-6n1i40uxn-mashadesignworlds-projects.vercel.app/packages",
 },
+
+{
+  id: "swiftgrow-kenya",
+  title: "SwiftGrow Kenya",
+  description: "Enterprise Agri-Tech Platform | Next.js 15 | Tailwind CSS",
+  bgImage: "/swiftgro.jpg",
+  tags: ["Next.js 15", "SEO Audit", "Framer Motion", "Lead Generation", "UI/UX"],
+  fullDescription: 
+    "A high-performance enterprise platform for an agricultural tech firm, engineered for maximum search visibility and customer conversion. The architecture utilizes Next.js Server Components to achieve perfect Core Web Vitals scores, paired with a responsive design system that translates complex product catalogs into a streamlined, mobile-first experience.",
+  codeSnippet: `// Advanced Metadata & SEO Configuration
+export const metadata = {
+  title: "SwiftGrow Kenya | Premium Agricultural Solutions",
+  description: "Transforming farming in Kenya with high-quality inputs and expert advice.",
+  openGraph: {
+    title: "SwiftGrow Kenya",
+    description: "Empowering Kenyan farmers with sustainable solutions.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+  },
+  alternates: {
+    canonical: "https://www.swiftgrowkenya.co.ke",
+  },
+};
+
+// Smooth Interaction via Framer Motion
+const FeatureCard = ({ title, info }) => (
+  <motion.div 
+    whileHover={{ scale: 1.05 }}
+    transition={{ type: "spring", stiffness: 300 }}
+    className="p-6 rounded-2xl bg-white/5 border border-white/10"
+  >
+    <h3 className="text-xl font-bold">{title}</h3>
+    <p>{info}</p>
+  </motion.div>
+);`,
+  challenges: "Balancing high-resolution agricultural imagery with ultra-fast load times for users in regions with varying internet speeds.",
+  solution: "Implemented Next.js Image Optimization and priority loading for hero sections, resulting in a significantly reduced Largest Contentful Paint (LCP) and a bounce rate reduction during the initial rollout.",
+  url: "https://www.swiftgrowkenya.co.ke/",
+},
   
 ];
 
@@ -205,9 +246,14 @@ export const serviceData = [
 ];
 
 export const infoList = [
-  { icon: assets.code_icon, iconDark: assets.code_icon_dark, title: "Languages", description: "HTML, CSS, JavaScript React Js, Next Js,Laravel PHP,Mysql, MongoDb" },
-  { icon: assets.edu_icon, iconDark: assets.edu_icon_dark, title: "Education", description: "BBIT-Bachelor of Business IT" },
-  { icon: assets.project_icon, iconDark: assets.project_icon_dark, title: "Projects", description: "Built over 10 projects" },
+  { icon: assets.code_icon, iconDark: assets.code_icon_dark, title: "Languages", description: "HTML, CSS, React Js, Next Js,Laravel PHP,typescript,Mysql, MongoDb,Postgresql ," },
+  { icon: assets.edu_icon, iconDark: assets.edu_icon_dark, title: "Education", description: "BBIT-Bachelor of Business IT | DBIT - Diploma In Buiness IT" },
+  { 
+  icon: assets.project_icon, 
+  iconDark: assets.project_icon_dark, 
+  title: "Projects", 
+  description: "Architected 10+ systems, including a cross-platform signature portal syncing Laravel (Shared Hosting) with an intelligent Next.js engine (Vercel)." 
+},
 ];
 
 export const toolsData = [

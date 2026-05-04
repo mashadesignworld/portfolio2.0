@@ -75,7 +75,7 @@ const Services = () => {
               </p>
 
               <div className='flex items-center gap-2 text-xs font-bold text-blue-500 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0'>
-                Learn More 
+                
                 <Image src={assets.right_arrow_white} alt="arrow" className='w-3 invert' />
               </div>
             </div>

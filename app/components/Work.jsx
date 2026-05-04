@@ -6,31 +6,21 @@ import { motion } from 'framer-motion'
 import Link from 'next/link';
 
 const Work = () => {
-  // 1. Define the orchestration variants
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.15, // Delay between each card appearing
-      },
+      transition: { staggerChildren: 0.1 },
     },
   };
 
   const cardVariants = {
-    hidden: { 
-      opacity: 0, 
-      y: 40,
-      scale: 0.95 
-    },
+    hidden: { opacity: 0, y: 30, scale: 0.98 },
     visible: { 
       opacity: 1, 
       y: 0, 
       scale: 1,
-      transition: { 
-        duration: 0.8, 
-        ease: [0.25, 1, 0.5, 1] 
-      }
+      transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } 
     },
   };
 
@@ -41,92 +31,95 @@ const Work = () => {
       viewport={{ once: true, margin: "-100px" }} 
       variants={containerVariants}
       id='work' 
-      className='w-full px-[12%] py-24 scroll-mt-20 bg-[#030712]'
+      className='w-full px-[10%] py-24 scroll-mt-20 bg-[#030712] relative'
     >
-      <div className="text-center mb-16">
+      {/* Decorative background glow */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/5 blur-[150px] -z-10 rounded-full" />
+
+      <div className="text-center mb-20">
         <motion.h4 
           variants={cardVariants}
-          className='text-blue-400 text-lg font-Ovo mb-2 uppercase tracking-[0.2em] text-sm'
+          className='text-blue-400 text-sm font-bold uppercase tracking-[0.4em] mb-4'
         >
-          My Portfolio
+          Case Studies
         </motion.h4>
         <motion.h2 
           variants={cardVariants}
-          className='text-5xl font-Ovo font-bold text-white mb-6'
+          className='text-4xl md:text-6xl font-bold text-white mb-8 tracking-tight'
         >
-          Latest Projects
+          Selected Works
         </motion.h2>
         <motion.p 
           variants={cardVariants}
-          className='text-center max-w-2xl mx-auto font-Ovo text-gray-400 text-lg'
+          className='text-center max-w-2xl mx-auto text-gray-500 text-lg leading-relaxed'
         >
-          From intricate dashboards using <span className="text-white">Laravel</span> to high-performance 
-          frontends in <span className="text-white">Next.js</span>.
+          Focusing on <span className="text-white">Scalable Architecture</span> and 
+          <span className="text-white"> Data-Driven</span> interfaces across distributed systems.
         </motion.p>
       </div>
 
-      {/* 2. Project Grid */}
       <motion.div 
-        className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 my-10'
+        className='grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12'
       >
         {workData.map((project, index) => (
-          <Link href={`/project/${project.id}`} key={index}>
+          <Link href={`/project/${project.id}`} key={index} className="block">
             <motion.div 
               variants={cardVariants} 
-              whileHover={{ y: -12, transition: { duration: 0.3 } }}
-              className='relative aspect-[4/5] rounded-[2rem] overflow-hidden border border-white/10 group bg-[#030712] cursor-pointer'
+              whileHover={{ y: -8 }}
+              className='relative aspect-[16/10] rounded-[2.5rem] overflow-hidden border border-white/10 group bg-[#0a1120] cursor-pointer shadow-2xl'
             >
-              {/* Project Image Container */}
+              {/* Image Treatment - Subtle Grayscale to Color */}
               <div 
-                className='absolute inset-0 bg-no-repeat bg-cover bg-center transition-transform duration-1000 group-hover:scale-110'
+                className='absolute inset-0 bg-no-repeat bg-cover bg-center grayscale-[0.4] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700'
                 style={{ backgroundImage: `url(${project.bgImage})` }}
               >
-                <div className="absolute inset-0 bg-black/50 transition-opacity duration-500 group-hover:opacity-30" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#030712] via-[#030712]/20 to-transparent opacity-90" />
+                {/* Dark Overlays for Text Legibility */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#030712] via-[#030712]/40 to-transparent opacity-80 group-hover:opacity-60 transition-opacity" />
               </div>
 
-              {/* Tech Stack Floating Badge */}
-              <div className="absolute top-6 right-6 z-20">
-                <span className="bg-[#1e293b]/60 backdrop-blur-md border border-white/10 text-white text-[10px] py-1.5 px-4 rounded-full uppercase tracking-widest font-bold shadow-2xl">
-                  Full Stack
+              {/* Floating Tech Tag */}
+              <div className="absolute top-8 left-8 z-20 flex gap-2">
+                <span className="bg-white/10 backdrop-blur-md border border-white/10 text-white text-[10px] py-1.5 px-4 rounded-full uppercase tracking-widest font-bold">
+                   {project.title.includes("Sign") ? "Distributed System" : "Web App"}
                 </span>
               </div>
 
-              {/* Content Card - Glassmorphism */}
-              <div className='absolute bottom-6 left-1/2 -translate-x-1/2 w-[92%] bg-white/5 backdrop-blur-2xl border border-white/10 rounded-[1.5rem] p-6 flex items-center justify-between transition-all duration-500 group-hover:bottom-8 group-hover:bg-white/10 shadow-2xl z-30'>
-                <div className='flex-1 pr-4'>
-                  <h2 className='text-white font-bold text-xl mb-1.5 tracking-tight'>{project.title}</h2>
-                  <p className='text-gray-400 text-xs font-Ovo leading-relaxed line-clamp-2 group-hover:text-gray-200 transition-colors'>
-                     {project.description}
-                  </p>
+              {/* World Class Hover Content */}
+              <div className='absolute bottom-0 left-0 w-full p-8 lg:p-12 z-30 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500'>
+                <div className="flex items-end justify-between border-b border-white/10 pb-6">
+                    <div className="max-w-[70%]">
+                        <h2 className='text-white font-bold text-2xl md:text-3xl mb-2 tracking-tight'>{project.title}</h2>
+                        <p className='text-gray-400 text-sm md:text-base line-clamp-1 group-hover:text-gray-200 transition-colors'>
+                             {project.description}
+                        </p>
+                    </div>
+                    
+                    <motion.div 
+                      className='w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-lg transform scale-0 group-hover:scale-100 transition-all duration-500 ease-out'
+                    >
+                      <Image src={assets.send_icon} alt="View" className='w-5 invert' />
+                    </motion.div>
                 </div>
-
-                {/* Changed motion.a to motion.div because it is nested inside a Link */}
-                <motion.div 
-                  whileHover={{ scale: 1.1, backgroundColor: '#3b82f6' }}
-                  whileTap={{ scale: 0.9 }}
-                  className='w-11 h-11 rounded-full bg-white/10 border border-white/10 flex items-center justify-center transition-colors'
-                >
-                  <Image src={assets.send_icon} alt="View" className='w-4 invert opacity-80' />
-                </motion.div>
               </div>
             </motion.div>
           </Link>
         ))}
       </motion.div>
 
-      {/* 3. Footer Button - Removed the broken Link wrapper */}
+      {/* Footer CTA */}
       <motion.div 
         variants={cardVariants}
-        className="flex justify-center mt-16"
+        className="flex justify-center mt-20"
       >
-        <Link href="/work" className="flex items-center gap-3 px-12 py-4 border border-white/10 rounded-full text-white hover:bg-white/5 hover:border-blue-500/50 transition-all text-xs font-bold tracking-[0.2em] uppercase">
-          Explore All Projects
-          <Image src={assets.right_arrow_white} alt="projects" className="w-4" />
+        <Link href="/work" className="group flex items-center gap-4 px-10 py-4 bg-white/5 border border-white/10 rounded-full text-white hover:bg-white/10 transition-all">
+          <span className="text-xs font-bold tracking-[0.3em] uppercase">Browse Full Archive</span>
+          <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center group-hover:translate-x-2 transition-transform">
+             <Image src={assets.right_arrow_white} alt="arrow" className="w-3" />
+          </div>
         </Link>
       </motion.div>
     </motion.div>
   )
 }
 
-export default Work
+export default Work;
