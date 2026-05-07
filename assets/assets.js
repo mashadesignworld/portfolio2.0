@@ -235,6 +235,40 @@ const FeatureCard = ({ title, info }) => (
   solution: "Implemented Next.js Image Optimization and priority loading for hero sections, resulting in a significantly reduced Largest Contentful Paint (LCP) and a bounce rate reduction during the initial rollout.",
   url: "https://www.swiftgrowkenya.co.ke/",
 },
+{
+  id: "soma-ai",
+  title: "SomaAI Research Vault",
+  description: "Real-time AI Voice Intelligence | Next.js 15 | Vapi.ai",
+  bgImage: "/bcourses.jpg",
+  tags: ["Next.js 15", "Vapi.ai", "Clerk Auth", "Tailwind CSS"],
+  fullDescription: 
+    "A sophisticated AI-driven educational platform that facilitates real-time voice conversations with custom-built 'Intelligence Architects.' The application features an immersive command-center UI with live transcription, glassmorphic design elements, and dynamic audio visualization. It leverages WebRTC for low-latency communication and integrates Lottie for fluid, state-driven animations, creating a truly world-class research environment.",
+  codeSnippet: `// High-Performance Voice Session & Event Handling
+const handleCall = async () => {
+  try {
+    setCallStatus(CallStatus.CONNECTING);
+    
+    // Configure AI Persona and Start WebRTC Handshake
+    const assistantConfig = configureAssistant(voice, style);
+    await vapi.start(assistantConfig);
+
+    // Dynamic State Management for Voice UI
+    vapi.on('speech-start', () => setIsSpeaking(true));
+    vapi.on('speech-end', () => setIsSpeaking(false));
+    vapi.on('message', (msg) => {
+      if (msg.type === 'transcript' && msg.transcriptType === 'final') {
+        setMessages((prev) => [{ role: msg.role, content: msg.transcript }, ...prev]);
+      }
+    });
+  } catch (error) {
+    setCallStatus(CallStatus.INACTIVE);
+    console.error("Session Failed:", error);
+  }
+};`,
+  challenges: "Orchestrating complex real-time event listeners for speech, transcripts, and call states without triggering performance bottlenecks or memory leaks during prolonged sessions.",
+  solution: "Utilized a robust useEffect cleanup pattern to detach Vapi listeners on component unmount and optimized transcript rendering with a 'flex-col-reverse' layout, ensuring the UI remains performant and accessible even as session history grows.",
+  url: "https://bcourses.vercel.app/", 
+},
   
 ];
 

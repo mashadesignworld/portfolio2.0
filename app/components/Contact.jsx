@@ -119,11 +119,21 @@ const Contact = () => {
                   <span className='font-mono text-sm md:text-base'>{assets.mail_icon ? <Image src={assets.mail_icon} alt="" className="w-4" /> : null} njugunak.kevin@gmail.com</span>
                 </div>
                 <div className="flex items-center gap-4 text-white">
-                  <div className="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
-                    <Image src={assets.location_icon} alt="" className="w-4 invert" />
-                  </div>
-                  <span className="text-sm md:text-base">Nairobi, Kenya</span>
-                </div>
+  <div className="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+    {/* Only render if the asset exists and is not an empty string */}
+    {assets.location_icon ? (
+      <Image 
+        src={assets.location_icon} 
+        alt="location" 
+        className="w-4 invert" 
+      />
+    ) : (
+      /* Fallback icon or div so the layout doesn't collapse */
+      <div className="w-4 h-4 bg-blue-400/20 rounded-full" />
+    )}
+  </div>
+  <span className="text-sm md:text-base">Nairobi, Kenya</span>
+</div>
             </div>
           </motion.div>
 

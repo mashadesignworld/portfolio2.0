@@ -106,7 +106,7 @@ const ProjectDetails = () => {
                 Live Demo
               </a>
              <a 
-  href="mailto:njugunak.kevin@gmail.com?subject=Request Access: Signature Intelligence" 
+  href="mailto:njugunak.kevin@gmail.com" 
   className="block py-4 px-6 border border-white/10 rounded-2xl text-center font-bold mt-4 hover:border-blue-500/50 hover:bg-blue-500/5 transition-all text-sm text-gray-400 hover:text-white"
 >
   Private Repository — Request Access
@@ -115,10 +115,9 @@ const ProjectDetails = () => {
               <div className="mt-10 pt-10 border-t border-white/5">
                 <h4 className="font-bold text-white mb-4 uppercase text-[10px] tracking-[0.2em]">Stack Used</h4>
                 <ul className="space-y-3 text-gray-400 text-sm">
-                  <li>• Laravel (Shared DB)</li>
                   <li>• Next.js 16</li>
-                  <li>• Prisma ORM</li>
-                  <li>• Redux Toolkit</li>
+                  <li>• TypeScript</li>
+                  <li>• Tailwind Css</li>
                 </ul>
               </div>
            </div>
